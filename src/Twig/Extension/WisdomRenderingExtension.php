@@ -25,7 +25,7 @@ class WisdomRenderingExtension
                 $url = $matches[1];
                 $punctuation = $matches[2];
 
-                return '<a href="' . $url . '" target="_blank" rel="noopener noreferrer">' . $url . '</a>' . $punctuation;
+                return '<a href="'.$url.'" target="_blank" rel="noopener noreferrer">'.$url.'</a>'.$punctuation;
             },
             $text
         );

@@ -3,9 +3,9 @@
 namespace App\Repository;
 
 use App\Entity\Wisdom;
-use Symfony\Component\Uid\Uuid;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * @extends ServiceEntityRepository<Wisdom>
@@ -34,7 +34,7 @@ class WisdomRepository extends ServiceEntityRepository
     public function getAllIds(): array
     {
         return array_map(
-            fn(string $id) => Uuid::fromString($id),
+            fn (string $id) => Uuid::fromString($id),
             array_column(
                 $this->createQueryBuilder('w')
                     ->select('w.id')
