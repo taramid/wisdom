@@ -28,8 +28,7 @@ RUN export APP_ENV=prod APP_DEBUG=0 APP_SECRET=dummy && \
     php bin/console importmap:install -vvv && \
     php bin/console tailwind:build --minify -vvv && \
     php bin/console asset-map:compile -vvv && \
-    php bin/console cache:clear && \
-    php bin/console cache:warmup
+    php bin/console cache:clear
 
 
 
@@ -40,13 +39,13 @@ ARG GIT_HASH=unknown
 
 WORKDIR /app
 
-RUN install-php-extensions pdo_pgsql intl redis opcache apcu
+RUN install-php-extensions pdo_pgsql intl redis apcu
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" && \
     { \
-        echo 'opcache.enable=1'; \
         echo 'opcache.memory_consumption=256'; \
         echo 'opcache.max_accelerated_files=20000'; \
+        echo 'opcache.validate_timestamps=0'; \
         echo 'opcache.jit=tracing'; \
         echo 'opcache.jit_buffer_size=100M'; \
         echo 'apc.enable_cli=1'; \
@@ -70,8 +69,6 @@ COPY --from=builder /app/.env.local.php /app/.env.local.php
 COPY --from=builder /app/composer.json /app/
 
 RUN mkdir -p /app/var/log
-
-RUN touch /app/.env
 
 RUN chown -R www-data:www-data /app/var /app/public
 
