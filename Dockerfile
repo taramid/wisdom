@@ -1,5 +1,5 @@
 
-FROM dunglas/frankenphp:1-php8.4 AS builder
+FROM dunglas/frankenphp:1-php8.5 AS builder
 
 WORKDIR /app
 
@@ -34,7 +34,7 @@ RUN export APP_ENV=prod APP_DEBUG=0 APP_SECRET=dummy && \
 
 
 
-FROM dunglas/frankenphp:1-php8.4 AS runtime
+FROM dunglas/frankenphp:1-php8.5 AS runtime
 
 ARG GIT_HASH=unknown
 
