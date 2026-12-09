@@ -63,6 +63,7 @@ COPY --from=builder /app/migrations /app/migrations
 COPY --from=builder /app/public /app/public
 COPY --from=builder /app/src /app/src
 COPY --from=builder /app/templates /app/templates
+COPY --from=builder /app/var/assets /app/var/assets
 COPY --from=builder /app/var/cache/prod /app/var/cache/prod
 COPY --from=builder /app/vendor /app/vendor
 COPY --from=builder /app/.env.local.php /app/.env.local.php
