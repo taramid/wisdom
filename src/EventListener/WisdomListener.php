@@ -14,7 +14,7 @@ use Doctrine\ORM\Events;
 final readonly class WisdomListener
 {
     public function __construct(
-        private StorageInterface $storage
+        private StorageInterface $storage,
     ) {}
 
     public function onWisdomAdd(Wisdom $wisdom): void
@@ -33,4 +33,4 @@ final readonly class WisdomListener
     }
 }
 
-//https://symfony.com/doc/current/doctrine/events.html
+// https://symfony.com/doc/current/doctrine/events.html

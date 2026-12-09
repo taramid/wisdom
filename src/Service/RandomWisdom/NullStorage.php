@@ -6,15 +6,9 @@ use App\Contract\RandomWisdom\StorageInterface;
 
 readonly class NullStorage implements StorageInterface
 {
-    public function add(string $id): void
-    {
-    }
+    public function add(string $id): void {}
 
-    public function remove(string $id): void
-    {
-    }
+    public function remove(string $id): void {}
 
-    public function flush(): void
-    {
-    }
+    public function flush(): void {}
 }

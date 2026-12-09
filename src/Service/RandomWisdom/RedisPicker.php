@@ -15,19 +15,18 @@ readonly class RedisPicker implements PickerInterface, StorageInterface
     public function __construct(
         private WisdomRepository $wisdomRepository,
         private \Redis $redis,
-    ) {
-    }
+    ) {}
 
     public function getRandomId(): ?Uuid
     {
         $id = $this->redis->sRandMember(self::KEY);
 
-        if ($id === false) {
+        if (false === $id) {
             $this->populate();
             $id = $this->redis->sRandMember(self::KEY);
         }
 
-        return $id !== false ? Uuid::fromBase58($id) : null;
+        return false !== $id ? Uuid::fromBase58($id) : null;
     }
 
     private function populate(): void
@@ -35,7 +34,6 @@ readonly class RedisPicker implements PickerInterface, StorageInterface
         $ids = $this->wisdomRepository->getAllIds();
 
         if (!empty($ids)) {
-
             $this->redis->sAdd(self::KEY, ...array_map(fn ($id) => new Uuid($id)->toBase58(), $ids));
             $this->redis->expire(self::KEY, self::TTL);
         }

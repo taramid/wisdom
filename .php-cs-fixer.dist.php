@@ -12,6 +12,7 @@ $finder = (new PhpCsFixer\Finder())
 return (new PhpCsFixer\Config())
     ->setRules([
         '@Symfony' => true,
+        'single_line_empty_body' => true,
     ])
     ->setFinder($finder)
 ;

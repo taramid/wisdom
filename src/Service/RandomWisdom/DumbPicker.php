@@ -10,8 +10,7 @@ readonly class DumbPicker implements PickerInterface
 {
     public function __construct(
         private WisdomRepository $wisdomRepository,
-    ) {
-    }
+    ) {}
 
     public function getRandomId(): ?Uuid
     {
@@ -25,7 +24,7 @@ readonly class DumbPicker implements PickerInterface
         // but for architecture sake let it be this way
 
         $count = $this->wisdomRepository->count();
-        if ($count === 0) {
+        if (0 === $count) {
             return null;
         }
 
@@ -36,6 +35,6 @@ readonly class DumbPicker implements PickerInterface
             ->getQuery()
             ->getOneOrNullResult();
 
-        return $id !== null ? Uuid::fromString($id['id']) : null;
+        return null !== $id ? Uuid::fromString($id['id']) : null;
     }
 }

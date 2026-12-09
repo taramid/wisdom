@@ -8,7 +8,6 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
-use \App\Entity\Subject;
 
 #[ORM\Entity(repositoryClass: WisdomRepository::class)]
 class Wisdom

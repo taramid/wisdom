@@ -26,7 +26,7 @@ class SimpleAuthenticator extends AbstractLoginFormAuthenticator
 
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
-        #[Autowire('%env(APP_CREATOR_PASSWORD)%')] private readonly string $creatorPassword
+        #[Autowire('%env(APP_CREATOR_PASSWORD)%')] private readonly string $creatorPassword,
     ) {}
 
     public function authenticate(Request $request): Passport
@@ -36,14 +36,13 @@ class SimpleAuthenticator extends AbstractLoginFormAuthenticator
         return new Passport(
             new UserBadge('creator'),
             new CustomCredentials(
-                fn(string $password) => hash_equals(trim($this->creatorPassword), trim($password)),
+                fn (string $password) => hash_equals(trim($this->creatorPassword), trim($password)),
                 $submittedPassword
             ),
             [
                 new CsrfTokenBadge('authenticate', $request->request->getString('_csrf_token')),
             ]
         );
-
 
         // $apiToken = $request->headers->get('X-AUTH-TOKEN');
         // if (null === $apiToken) {
